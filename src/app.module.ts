@@ -1,23 +1,24 @@
 import { Module } from '@nestjs/common';
-import { McpModule } from '@rekog/mcp-nest';
-import { randomUUID } from 'crypto';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { GreetingTool } from './greeting.tool';
+import { ConfigModule } from '@nestjs/config';
+import { McpAppModule } from './mcp/mcp.module';
+import { envSchema } from './config/env.validation';
 
 @Module({
   imports: [
-    McpModule.forRoot({
-      name: 'loumcp-server',
-      version: '1.0.0',
-      streamableHttp: {
-        enableJsonResponse: false,
-        sessionIdGenerator: () => randomUUID(),
-        statelessMode: false, // Enables session management
+    ConfigModule.forRoot({
+      isGlobal: true,
+      validate: (env) => {
+        const parsed = envSchema.safeParse(env);
+        if (!parsed.success) {
+          const issues = parsed.error.issues.map(i => `${i.path.join('.')}: ${i.message}`).join('; ');
+          throw new Error(`Invalid environment variables: ${issues}`);
+        }
+        return parsed.data;
       },
     }),
+    McpAppModule,
   ],
-  controllers: [AppController],
-  providers: [AppService, GreetingTool],
+  controllers: [],
+  providers: [],
 })
 export class AppModule { }

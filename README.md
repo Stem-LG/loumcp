@@ -23,38 +23,57 @@
 
 ## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository with MCP (Model Context Protocol) tools.
+
+## Available Tools
+
+### Trakt Tool
+
+Provides access to trending movies and shows from Trakt.tv:
+
+- `getTrendingMovies` - Fetch trending movies (optional limit parameter, default 10)
+- `getTrendingShows` - Fetch trending shows (optional limit parameter, default 10)
+
+**Configuration**: Set `TRAKT_API_KEY` environment variable with your Trakt API key.
+
+### Greeting Tool
+
+Simple greeting tool for testing:
+
+- `getGreeting` - Returns a greeting message for a given name
 
 ## Project setup
 
 ```bash
-$ npm install
+$ bun install
 ```
 
 ## Compile and run the project
 
 ```bash
 # development
-$ npm run start
+$ bun run start
 
 # watch mode
-$ npm run start:dev
+$ bun run start:dev
 
 # production mode
-$ npm run start:prod
+$ bun run start:prod
 ```
 
 ## Run tests
 
 ```bash
 # unit tests
-$ npm run test
+$ bun test
+# or
+$ bun run test
 
-# e2e tests
-$ npm run test:e2e
+# watch mode
+$ bun run test:watch
 
 # test coverage
-$ npm run test:cov
+$ bun run test:coverage
 ```
 
 ## Deployment
